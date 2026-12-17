@@ -31,17 +31,17 @@ Protection is (a) reputation-based (is this number known bad?), (b) on-demand (p
 7. Cloud/privacy: content uploaded to vendor clouds; on-device analysis is rare.
 8. No verified evaluation: vendor accuracy claims, no public benchmark — exactly what BankScamBench addresses.
 
-## Need of the hour — example
+## Illustrative scenario
 AI voice-clone distress scam: a parent hears their daughter crying after a crash; a "public defender" demands $15,000 cash bail via courier (documented 2025 Florida case). FBI IC3 2025: $893M AI-related losses (22,364 complaints, first year tracked); 60+ alone $352M; distress scams >$5M reported (floor — only counted when victims recognize AI). Caller ID cannot help (spoofed/new number, voice is convincing). A checker app cannot help (victim never pauses to ask). The gap: an app that intervenes during the conversation — detects distress+urgency+secrecy+payment pattern, prompts the family safe word, offers one-tap call-back to the real family number, alerts a trusted contact, and adds friction before money moves. Multilingual (English/Urdu), elder-simple, on-device where possible, evaluated on a public benchmark.
 
 ## Positioning for Ahmed's app
-"Scam shield for the money-movement moment": message/link/number checking (table stakes) + conversation risk scoring with red-flag explanations + safe-word verification workflow + trusted-contact escalation + large-payment friction prompts + elder mode + English/Urdu. Flutter Android first. Detection engine builds on BankScamBench typologies and guardrails work; benchmark-evaluated, not vendor-claimed.
+"Scam shield for the money-movement moment": message/link/number checking (table stakes) + conversation risk scoring with red-flag explanations + safe-word verification workflow + trusted-contact escalation + large-payment friction prompts + elder mode, English only. Flutter Android first. Detection engine builds on BankScamBench typologies and guardrails work; benchmark-evaluated, not vendor-claimed.
 
 Sources: 2026 comparisons (cysoro, phoneshield, serpastra, toolnimba, hertiv, scamsensor, antivirus-review, comredix); FBI IC3 2025 Internet Crime Report via secondary reporting; Truecaller Q3 2026 reporting via Inderes. Accessed 2026-12-16.
 
 ## Hackathon landscape (checked 2026-12-16) — target: United States, English only
 The idea is a recurring hackathon winner, which validates demand:
-- Guardian (Devpost, Oct 2025): real-time transaction anomaly detection + Claude explanations + voice alerts for seniors.
+- Guardian (Devpost, Oct 2025): real-time transaction anomaly detection + LLM explanations + voice alerts for seniors.
 - BUSTED (Devpost, Nov 2026): real-time phone-scam detection, 3 levels, trusted family alerted.
 - Foni.ai (Devpost, Oct 2026): voice-phishing protection for older adults, warning signs incl. secrecy/urgency, live transcript + intervention.
 - ElderShield (Devpost, Oct 2026): on-device call transcription, payment scoring, pauses the wire, family page.
@@ -68,14 +68,14 @@ Idea exists and is validated (hackathon winners + funded Carefull + carrier depl
 Uniqueness check: KinShield, SafeWord, PausePoint, ScamBrake, Porchlight, StopScam all taken in this space. No WireBrake/CallBrake app found in search (2026-12-16). Name describes the core intervention: friction at the money-movement moment (wire, gift cards, crypto, cash courier). Alternatives if needed: Hearthline, CallBrake.
 Target: United States, English only. Flutter, Android first.
 
-## AI-era feature set
-Core (v1):
+## Feature set considered (2026-12-16)
+Core features considered (shipped scope is described in the README):
 1. Message/link/number checker — paste or share text, link, screenshot; verdict with exact red-flag words quoted as evidence (impersonation, emergency, secrecy, urgency, unusual payment, authority pressure, isolation).
 2. Conversation risk score — score a pasted/shared conversation or call summary; traffic-light escalation (safe / suspicious / danger) with one clear next step.
 3. Family safe-word protocol — setup wizard, caller-says-it-first rule, callback ladder (hang up, call saved number, contact another family member), printable fridge card (never shows the word).
 4. Trusted-contact escalation — one-tap alert to family when risk is high; family view of alerts without message content by default.
 5. Money-movement brake — before wire/gift-card/crypto/cash-courier payment: friction checklist, cooling-off timer, loss-weighted warnings (large amounts = stronger intervention, per elder-fraud loss concentration).
-6. Recovery playbook — if money sent / code shared / link clicked: concrete steps, bank/FTC/IC3/elder-hotline links.
+6. Golden Hour recovery plan — if money sent / code shared / link clicked: concrete steps, bank/FTC/IC3/elder-hotline links.
 7. Elder mode — large text, plain English, calm voice guidance, minimal choices.
 
 AI-era differentiators:

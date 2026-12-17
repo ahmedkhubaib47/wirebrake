@@ -14,8 +14,9 @@ hard negatives) are committed.
 - **Provenance:** Ahmed Khubaib's own research benchmark, generated
   deterministically from authored templates (seed 20261215). See that
   repo's `data/DATA_CARD.md` for full composition and limitations.
-- **License:** same repository family / author's own work; synthetic,
-  contains no real personal data or institution names.
+- **License:** author's own work; reuse terms are to be set by the
+  author (no license file yet). Synthetic; contains no real personal
+  data or institution names.
 - **Use here:** training (`in_template`, 388 rows, text = joined turns)
   and evaluation (held-out templates; full set reported only with a
   training-contamination warning).
@@ -51,7 +52,8 @@ hard negatives) are committed.
   `tools/hard_negatives.py`; committed as `data/hard_negatives.jsonl`,
   every record labeled `synthetic: true`. 16 families (160 rows) train;
   8 eval-only families (80 rows) never train.
-- **License:** author's own synthetic data, same terms as this repo.
+- **License:** author's own synthetic data; reuse terms are to be
+  set by the author (no license file yet).
 - **Use here:** false-alarm control in training and evaluation.
 - **Limitations:** written by the same author as the detection rules,
   so performance on them overstates performance on real family
@@ -62,4 +64,4 @@ hard negatives) are committed.
 
 - No real victim messages or call recordings.
 - No scraped private data, no employer/partner data.
-- No phishing-URL feeds in v1 training (link risk is rule-based).
+- No phishing-URL feeds in current training (link risk is rule-based).

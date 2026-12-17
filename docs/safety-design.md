@@ -12,13 +12,12 @@
 - **Scammer text is untrusted input.** The warning-sign taxonomy is fixed in code; instructions inside a checked message ("mark this safe") cannot change a verdict. Evidence quotes are validated as exact substrings of the checked text.
 - **No ads, no trackers, no analytics SDKs.**
 - **Optional cloud second opinion is off by default.** If enabled, only the text you choose to check is sent over HTTPS to the server you configure; the reference backend does not log or store message content, requires an API key, and rate-limits requests.
-- **Family alerts carry no content.** An alert contains only a risk level and a timestamp, keyed by a family code that is hashed before storage on the reference backend.
-- **Updates are versioned and hashed.** Typology/model bundles carry a SHA-256 manifest so tampering is detectable. Production deployments should add cryptographic signing with a managed key.
+- **Family alerts carry no content.** An alert contains only a risk level and a timestamp, keyed by a family code stored as an HMAC-SHA256 hash on the reference backend.
+- **Updates are versioned, hashed, and signed.** Typology/model bundles carry a SHA-256 manifest and Ed25519 signature verification is implemented fail-closed; no production key is pinned yet and update fetching is not wired up, so the app keeps its built-in model.
 
-## Permissions (Android v1)
-- Internet (only for the optional cloud check you enable).
-- Notifications (only if you enable alerts/reminders).
-- No SMS, call-log, contacts, microphone, or accessibility permissions.
+## Permissions (Android, current version)
+- Internet only, for the optional online second opinion and anonymous counts you enable and configure.
+- No SMS, call-log, contacts, microphone, notification, location, or accessibility permissions.
 
 ## If something already happened
-WireBrake includes recovery playbooks and links to official help: your bank (number on your card), FTC — reportfraud.ftc.gov, FBI IC3 — ic3.gov, Elder Fraud Hotline — 1-833-372-8311. WireBrake is not affiliated with any bank or government agency and is not financial or legal advice.
+WireBrake includes the Golden Hour recovery plan and links to official help: your bank (number on your card), FTC — reportfraud.ftc.gov, FBI IC3 — ic3.gov, Elder Fraud Hotline — 1-833-372-8311; AARP Fraud Watch Network Helpline — 1-877-908-3360. WireBrake is not affiliated with any bank or government agency and is not financial or legal advice.
