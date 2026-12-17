@@ -5,7 +5,13 @@ are used anywhere in WireBrake. Raw downloads are gitignored
 (`data/.gitignore`); only derived artifacts (weights, metrics, synthetic
 hard negatives) are committed.
 
-## 1. BankScamBench (synthetic benchmark)
+## 1. Bank Scam Bench prototype (synthetic benchmark)
+
+This is the 480-conversation prototype in the separate
+`bank-scam-bench` repository. The final BankScamBench repository
+(https://github.com/ahmedkhubaib47/bankscambench) is a separate work
+and is not the source of the v0.4.1 training or evaluation numbers
+below.
 
 - **What:** 480 synthetic conversations (336 scam / 144 control), three
   customer-POV turns each, across 8 scam typologies and 6 legitimate

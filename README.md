@@ -2,6 +2,46 @@
 
 **Put a brake on the scam before the money moves.**
 
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+## Abstract
+
+WireBrake is a scam-prevention app for the United States (English),
+built with Flutter for Android first with an iOS-ready codebase from
+the same source. It intervenes at the money-movement moment by
+scoring conversations on-device, quoting the exact red-flag words as
+evidence, coaching identity verification through a family safe-word
+protocol, and adding loss-weighted friction before a wire, gift-card,
+crypto, or cash payment goes out; it warns, explains, and escalates
+with consent, and never blocks a call or a payment. In v0.4.1
+evaluation, raw detection on real corpora was 0.668 on SmishTank
+smishing (n = 1,048), 0.605 on a decontaminated Super SMS Spam sample
+(n = 2,000), and 0.946 on the UCI SMS Spam test split (n = 1,115),
+with calibrated false-alarm rates of 0.001–0.003 where a benign class
+exists; synthetic-benchmark numbers are higher and are reported with
+their caveats, not as real-world accuracy. There is no field
+validation yet. This public repository contains documentation only;
+the source is private during development and will be released as
+open source on completion.
+
+## Research question and contribution
+
+**Question.** Can on-device conversation risk scoring, quoted
+evidence, identity-verification coaching, and amount-scaled payment
+friction create a usable pause at the moment scam losses occur,
+without unacceptable friction on legitimate payments?
+
+**Contribution.** An integrated, benchmark-evaluated product design
+combining fixed warning-sign rules with quoted evidence, scam
+typology matchers, a calibrated on-device TF-IDF/logistic classifier
+blended so neither layer can veto the other, a loss-weighted brake
+policy, family safe-word and trusted-contact escalation, and a
+Golden Hour recovery plan — with evaluation on real corpora reported
+first, selection bias and domain shift stated, and privacy defaults
+(on-device checking, defanged evidence, opt-in counting only)
+documented in [`docs/privacy-policy.md`](docs/privacy-policy.md) and
+[`docs/safety-design.md`](docs/safety-design.md).
+
 > **Status: v0.4.1 (2026-12-17).** This public repository contains the README and documentation only. The app source code is in a private repository during development and is available on request; WireBrake is intended as an open-source product for public benefit and the source will be made public once the app is complete. There are no public CI builds or APK downloads here yet. Citation metadata (`CITATION.cff`, `.zenodo.json`) is Zenodo-ready, but **no DOI has been issued yet** — the deposit/upload is still to be done by the author, and no DOI is claimed anywhere here. See [CHANGELOG.md](CHANGELOG.md) for what shipped in v0.1–v0.4.1 and [docs/release-freeze.md](docs/release-freeze.md) for the v0.4.0 freeze manifest, checksums, and external items still pending.
 
 WireBrake is a scam-prevention app for the United States (English), built with Flutter for Android first with an iOS-ready codebase from the same source. Instead of only identifying spam numbers or checking a message after the fact, it intervenes at the money-movement moment — the point where scam losses concentrate — by scoring conversations, quoting the exact red-flag words as evidence, coaching the user through identity verification, and adding friction before a wire, gift-card, crypto, or cash payment goes out. Detection runs on-device first, evaluation numbers are published with their caveats, and the app never blocks a call or a payment: it warns, explains, and escalates with consent.
@@ -35,7 +75,25 @@ WireBrake is designed to create that pause, verify identity rather than voice, a
 | Golden Hour recovery plan | Concrete steps if money was sent, a code was shared, or a link was clicked — bank, FTC, IC3, and elder-hotline routes, ordered for the first hour |
 | Elder mode | Large text, plain English, high contrast, calm guidance, minimal choices |
 
-## How detection works
+## Data
+
+Evaluation and training data are documented in
+[`docs/data-cards.md`](docs/data-cards.md). In brief: the 480-conversation
+synthetic prototype benchmark in the separate `bank-scam-bench`
+repository (seed 20261215; the final BankScamBench repository at
+https://github.com/ahmedkhubaib47/bankscambench is a separate work
+and is not the source of the v0.4.1 numbers reported here); the UCI
+SMS Spam Collection (dataset 228; Almeida, Gómez Hidalgo, and
+Yamakami), downloaded from the UCI Machine Learning Repository and
+not redistributed here, used under UCI terms with citation; 240
+authored synthetic hard negatives; and real-world evaluation corpora
+(SmishTank, Super SMS Spam) whose labels and limits are stated in
+the evaluation section. No scraped private data, employer data, or
+real victim messages are used. Reuse terms for the author's own
+synthetic data are to be set when the source is released as open
+source on completion; no license is claimed yet.
+
+## Methods: how detection works
 
 Detection is on-device first, in three layers (pure Dart engine, zero dependencies). Before matching, text is normalized to defeat common obfuscation tricks — look-alike characters, inserted spacing or punctuation, and leetspeak-style substitutions — while evidence quotes still come from the original message. The engine also extracts the dollar amount and payment rail (wire, gift card, crypto, cash, and similar) mentioned in the text, so the brake can scale with what is actually at risk:
 
@@ -181,6 +239,20 @@ verified in CI):
 - App: `cd app && flutter analyze --no-fatal-infos && flutter test` — analyze clean, 114 tests
 - Backend: `cd backend && python -m pytest -q` — 62 tests
 
+## Reproducibility
+
+The public repository is documentation only, so the app cannot be
+built or re-evaluated from this repository alone until the source is
+released as open source on completion. For source holders, the
+pinned environment and commands are given under Getting started and
+Testing above (Flutter 3.38.5, JDK 17, Android SDK 36; engine, app,
+and backend test counts as of v0.4.1), dataset generation and splits
+use the fixed seeds recorded in [`docs/data-cards.md`](docs/data-cards.md),
+and evaluation reports with bootstrap confidence intervals are
+summarized in the evaluation section. Citation metadata is
+Zenodo-ready (`CITATION.cff`, `.zenodo.json`), but no DOI has been
+issued and none is claimed.
+
 ## Roadmap
 
 - Speakerphone listening mode with explicit opt-in transcription
@@ -197,6 +269,32 @@ US English only; text-only in v0.4.1 (no voice or caller-ID analysis); iOS share
 ## Research background
 
 WireBrake builds on the author's research in elder-fraud loss modeling, bank-assistant scam benchmarking (BankScamBench), and LLM governance and guardrails. The market and gap analysis behind the product is in [docs/market-comparison.md](docs/market-comparison.md); the end-to-end design is in [docs/build-plan.md](docs/build-plan.md).
+
+## References
+
+- Federal Bureau of Investigation, Internet Crime Complaint Center.
+  *2025 Annual Report* (AI-related and elder-fraud losses).
+  https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
+- Federal Trade Commission. *Protecting Older Consumers*,
+  2025–2026. https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf
+- Almeida, T. A., Gómez Hidalgo, J. M., & Yamakami, A. *SMS Spam
+  Collection* [Dataset]. UCI Machine Learning Repository (dataset
+  228). https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+- Khubaib, A. *Bank Scam Bench (Prototype)* (synthetic evaluation
+  set used for v0.4.1). https://github.com/ahmedkhubaib47/bank-scam-bench
+- Khubaib, A. *BankScamBench* (final benchmark, separate repository).
+  https://github.com/ahmedkhubaib47/bankscambench
+
+## Citation
+
+If you use WireBrake, please cite it using the metadata in
+[`CITATION.cff`](CITATION.cff):
+
+> Khubaib, A. (2026). *WireBrake* (Version 0.4.1) [Software].
+> https://github.com/ahmedkhubaib47/wirebrake
+
+No DOI has been issued yet; `.zenodo.json` only prepares metadata
+for a future deposit by the author.
 
 ## Author
 
